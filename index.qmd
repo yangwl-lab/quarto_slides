@@ -1,0 +1,81 @@
+---
+title: "Mendelian Randomization in Gut Microbiome and Alzheimer's Disease"
+author: "Yang Liu"
+institute: |
+  <em>Division of Biostatistics and<br>Health Data Science</em>
+  <div style="height: 0em;"></div>
+  ![](UMN_centered-digital.png){width=400}
+date: ""
+format:
+  revealjs:
+    theme: [default, umn-theme.scss]
+    footer: " "
+    include-after-body: hide-title-footer.html
+    slide-number: c/t
+    transition: fade
+    center: false
+    overview: true
+  beamer:
+    aspectratio: 43
+    pdf-engine: pdflatex
+    include-in-header: preamble.tex
+---
+
+
+## Background
+
+ddd
+
+- The gut microbiome may have a causal relationship with AD.
+- Observational studies are vulnerable to confounding.
+- We use bidirectional MR with GWAS summary statistics.
+
+
+## MR Results Demo {.chart-slide}
+
+This slide keeps interactivity in HTML and uses a static fallback for PDF output.
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+library(echarts4r)
+library(ggplot2)
+
+# Simulated MR results for demonstration
+set.seed(123)
+df <- data.frame(
+  Taxa = paste0("Bacterium_", 1:50),
+  Effect = rnorm(50, 0, 0.5),
+  P_value = runif(50, 0, 0.05)
+)
+df$LogP <- -log10(df$P_value)
+
+if (knitr::is_html_output()) {
+  # Interactive chart for revealjs/html output
+  df |>
+    e_charts(Effect) |>
+    e_scatter(LogP, bind = Taxa) |>
+    e_tooltip(formatter = e_tooltip_item_formatter("decimal")) |>
+    e_title("Microbiome MR Results", "Effect Size vs -log10(P)") |>
+    e_theme("macarons")
+} else {
+  # Static fallback for beamer/pdf output
+  ggplot(df, aes(x = Effect, y = LogP)) +
+    geom_point(color = "#7A0019", alpha = 0.8, size = 2) +
+    labs(
+      title = "Microbiome MR Results",
+      subtitle = "Effect Size vs -log10(P)",
+      x = "Effect Size",
+      y = "-log10(P)"
+    ) +
+    theme_minimal(base_size = 14) +
+    theme(
+      plot.title = element_text(face = "bold"),
+      plot.subtitle = element_text(size = 11)
+    )
+}
+
+```
+
+

@@ -1,0 +1,33 @@
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+% UMN palette
+\definecolor{UMNMaroon}{HTML}{7A0019}
+\definecolor{UMNGold}{HTML}{FFCC33}
+
+% Basic beamer color tuning
+\setbeamercolor{title}{fg=UMNMaroon}
+\setbeamercolor{frametitle}{fg=UMNMaroon}
+\setbeamercolor{structure}{fg=UMNMaroon}
+\setbeamercolor{normal text}{fg=black,bg=white}
+
+% Remove navigation icons
+\setbeamertemplate{navigation symbols}{}
+
+% Logo on top-right
+\logo{\includegraphics[height=0.65cm]{UMN9_M-D2D-wdmk-blk.png}}
+
+% Footer with author and page number style
+\setbeamertemplate{footline}{
+  \leavevmode
+  \hbox{
+    \begin{beamercolorbox}[wd=.8\paperwidth,ht=2.5ex,dp=1ex,leftskip=1em]{author in head/foot}
+      \usebeamerfont{author in head/foot}\color{UMNMaroon}\insertshortauthor
+    \end{beamercolorbox}
+    \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.5ex,dp=1ex,rightskip=1em plus1fil]{date in head/foot}
+      \usebeamerfont{date in head/foot}\color{UMNMaroon}\insertframenumber{} / \inserttotalframenumber
+    \end{beamercolorbox}
+  }
+}
+

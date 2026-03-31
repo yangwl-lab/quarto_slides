@@ -1,0 +1,94 @@
+<script>
+  function toggleTitleFooter() {
+    var footer = document.querySelector(".footer.footer-default");
+    if (!footer || typeof Reveal === "undefined") return;
+    var idx = Reveal.getIndices();
+    var onTitle = idx && idx.h === 0 && idx.v === 0;
+    footer.style.display = onTitle ? "none" : "";
+    document.body.classList.toggle("on-title-slide", !!onTitle);
+  }
+
+  function injectFooterLogo() {
+    var footer = document.querySelector(".footer.footer-default");
+    if (!footer) return;
+    if (!footer.querySelector(".footer-umn-mark")) {
+      footer.innerHTML =
+        '<span class="footer-author">Yang Liu</span>' +
+        '<img src="M_maroon.png" alt="UMN mark" class="footer-umn-mark">';
+    }
+  }
+
+  function injectListBullets() {
+    var items = document.querySelectorAll(
+      ".reveal .slides section:not(#title-slide) ul > li"
+    );
+    items.forEach(function (li) {
+      if (li.querySelector(".bullet-icon")) return;
+      var img = document.createElement("img");
+      img.src = "goldyfacingL.png";
+      img.alt = "";
+      img.className = "bullet-icon";
+      li.insertBefore(img, li.firstChild);
+    });
+  }
+
+  function resizeEchartsWidgets() {
+    if (typeof echarts === "undefined") return;
+    var widgets = document.querySelectorAll(
+      ".reveal .slides section.present .echarts4r.html-widget"
+    );
+    widgets.forEach(function (el) {
+      var parent = el.parentElement;
+      if (!parent) return;
+      var targetWidth = Math.max(300, Math.floor(parent.clientWidth * 0.84));
+      var targetHeight = Math.max(
+        230,
+        Math.min(360, Math.floor(window.innerHeight * 0.42))
+      );
+      el.style.width = targetWidth + "px";
+      el.style.height = targetHeight + "px";
+      var inst = echarts.getInstanceByDom(el);
+      if (inst) {
+        inst.resize({ width: targetWidth, height: targetHeight, silent: true });
+      }
+    });
+  }
+
+  function relayoutAndResizeEcharts() {
+    if (typeof Reveal !== "undefined") {
+      Reveal.layout();
+    }
+    resizeEchartsWidgets();
+    var frames = 0;
+    function tick() {
+      resizeEchartsWidgets();
+      frames += 1;
+      if (frames < 14) window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+    window.setTimeout(resizeEchartsWidgets, 120);
+    window.setTimeout(resizeEchartsWidgets, 260);
+    window.setTimeout(resizeEchartsWidgets, 420);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    if (typeof Reveal === "undefined") return;
+    Reveal.on("ready", injectFooterLogo);
+    Reveal.on("ready", injectListBullets);
+    Reveal.on("ready", relayoutAndResizeEcharts);
+    Reveal.on("ready", toggleTitleFooter);
+    Reveal.on("slidechanged", injectFooterLogo);
+    Reveal.on("slidechanged", injectListBullets);
+    Reveal.on("slidechanged", relayoutAndResizeEcharts);
+    Reveal.on("resize", relayoutAndResizeEcharts);
+    Reveal.on("overviewhidden", relayoutAndResizeEcharts);
+    Reveal.on("slidechanged", toggleTitleFooter);
+    document.addEventListener("fullscreenchange", relayoutAndResizeEcharts);
+    window.addEventListener("resize", relayoutAndResizeEcharts);
+    document.addEventListener("visibilitychange", relayoutAndResizeEcharts);
+    injectFooterLogo();
+    injectListBullets();
+    relayoutAndResizeEcharts();
+    toggleTitleFooter();
+  });
+</script>
